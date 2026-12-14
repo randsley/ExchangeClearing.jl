@@ -10,8 +10,18 @@ Pre-release: the API will change.
 module ExchangeClearing
 
 using JuMP
+using JuMP: MOI
 using HiGHS
 using Random
 using SparseArrays
+
+export validate_compatibility, Pool
+export cycles, cycle_weight
+export optimal_clearing, Clearing, maximum_clearings
+
+include("pools/pool.jl")
+include("clearing/cycles.jl")
+include("clearing/optimal.jl")
+include("clearing/enumerate.jl")
 
 end # module ExchangeClearing

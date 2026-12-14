@@ -40,11 +40,11 @@ vertex-disjoint cycles; its pairs are **matched**, the others **unmatched**.
    returned as optimal: throw unless the caller passes `allow_suboptimal = true`, and
    then mark it.
 4. **Determinism.** Same inputs, seed and solver settings give the same result on any
-   thread count: HiGHS with a fixed `random_seed` and one thread by default; ties
-   between optimal clearings broken by a documented rule (lexicographically smallest
-   sorted cycle list), enforced by a second, lexicographic objective or by
-   post-processing, not left to the solver. Generators use one
-   `Random.Xoshiro(seed)` stream per pool.
+   thread count: HiGHS with a fixed `random_seed`; generators use one
+   `Random.Xoshiro(seed)` stream per pool. A canonical choice among optimal clearings
+   (the lexicographically smallest sorted cycle list, independent of the solver) is
+   available as `tiebreak = :lexicographic` (opt-in: it costs extra solves; changed
+   from the default in Phase 2, see `NEWS.md`).
 5. **Provenance.** Every generated pool carries its generator, parameters (with their
    source), seed and package version.
 6. **Quality gates.** `Pkg.test()` passes with Aqua and JET; documentation builds with
@@ -63,7 +63,7 @@ vertex-disjoint cycles; its pairs are **matched**, the others **unmatched**.
 Package skeleton, MIT licence, `CITATION.cff`, README with scope and the status line
 "Pre-release: API will change", tests with Aqua and JET, Documenter, CI.
 
-## Phase 1 — Pools and cycles (release v0.1)
+## Phase 1 — Pools and cycles (release v0.1, done)
 
 - `validate_compatibility(compat)`.
 - `cycles(compat; maxcycle)`: every simple directed cycle of length `2 ≤ k ≤ maxcycle`,
@@ -79,7 +79,7 @@ Package skeleton, MIT licence, `CITATION.cff`, README with scope and the status 
 random digraphs with n ≤ 9 and every cap; complete digraph counts
 `Σ_{k=2}^{L} n!/((n−k)!·k)`.
 
-## Phase 2 — Optimal clearing (release v0.2)
+## Phase 2 — Optimal clearing (release v0.2, done)
 
 `optimal_clearing(compat; maxcycle, objective = :cardinality, optimizer =
 HiGHS.Optimizer, time_limit = Inf, allow_suboptimal = false, seed = 0) -> Clearing`

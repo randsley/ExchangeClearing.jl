@@ -2,13 +2,15 @@ using ExchangeClearing
 using Test
 using Aqua
 using JET
+using LinearAlgebra
+using Random
+using SparseArrays
+
+include("helpers.jl")
 
 @testset "ExchangeClearing.jl" begin
 
-@testset "loads" begin
-    @test isdefined(ExchangeClearing, :JuMP)
-    @test isdefined(ExchangeClearing, :HiGHS)
-end
+include("clearing.jl")
 
 @testset "Code quality (Aqua.jl)" begin
     Aqua.test_all(ExchangeClearing)
