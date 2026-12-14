@@ -1,0 +1,17 @@
+name = "ExchangeClearing"
+uuid = "98167824-c036-4a36-8f7d-650ae2956a16"
+version = "0.1.0-DEV"
+authors = ["Nigel Randsley <nigel.randsley@protonmail.com>"]
+
+[deps]
+HiGHS = "87dc4568-4c63-4d18-b0c0-bb2238e4078b"
+JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+
+[compat]
+HiGHS = "1"
+JuMP = "1"
+Random = "1"
+SparseArrays = "1"
+julia = "1.10"

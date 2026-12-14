@@ -1,0 +1,11 @@
+CLAUDE.md
+*.jl.*.cov
+*.jl.cov
+*.jl.mem
+/Manifest*.toml
+/docs/Manifest*.toml
+/docs/build/
+/test/Manifest*.toml
+/benchmark/Manifest*.toml
+/experiments/Manifest*.toml
+.DS_Store

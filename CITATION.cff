@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use ExchangeClearing.jl in your work, please cite it as below."
+type: software
+title: "ExchangeClearing.jl: optimal clearing of exchange pools in Julia"
+abstract: >-
+  A Julia package that finds optimal sets of vertex-disjoint exchange cycles under a
+  cycle-length cap in kidney-exchange, barter and credit-ring pools by integer
+  programming, and generates seeded synthetic pools.
+authors:
+  - family-names: Randsley
+    given-names: Nigel
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0000-0001-5291-8938"
+    email: nigel.randsley@protonmail.com
+repository-code: "https://github.com/randsley/ExchangeClearing.jl"
+license: MIT
+keywords:
+  - kidney exchange
+  - cycle packing
+  - integer programming
+  - market clearing
+  - Julia

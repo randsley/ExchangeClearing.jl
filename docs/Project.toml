@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+ExchangeClearing = "98167824-c036-4a36-8f7d-650ae2956a16"
+
+[sources]
+ExchangeClearing = {path = ".."}
+
+[compat]
+Documenter = "1.20"
