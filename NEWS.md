@@ -4,6 +4,13 @@
 
 ### New
 
+* **Synthetic pools (Phase 3).** `saidman_pool(n; seed, params = SAIDMAN_2006)`: the
+  pool generator of Saidman et al. (2006), with the parameters of the paper's Table 5
+  and Methods in `SAIDMAN_2006`. Attributes per pair (ABO types, PRA band, sex, spousal
+  donor) and provenance (source, parameters, seed, pairs drawn). Tested against the
+  paper's own simulation output (Tables 6 and 8).
+* `optimal_clearing` builds its objective in linear time (`@expression`), which matters
+  for pools with thousands of candidate cycles.
 * **Optimal clearing (Phase 2).** `optimal_clearing(compat; maxcycle, objective)` →
   `Clearing`: the cycle formulation under a cap, or an assignment without one
   (`maxcycle = nothing`), through JuMP with HiGHS by default (any JuMP optimizer).
@@ -33,5 +40,8 @@
 * The uncapped assignment is solved with binary variables rather than as an LP: the
   constraint matrix is totally unimodular, so it solves at the root either way, and no
   rounding of a non-vertex LP solution can arise.
+* The donors' ABO distribution is not tabulated in Saidman et al. (2006);
+  `SAIDMAN_2006.donor_blood` is the patients' distribution, and the tests check that it
+  reproduces the paper's pool compositions and matching results.
 * A pool with no cycle under the cap is cleared to nothing without calling the solver
   (solvers reject models with no variables).

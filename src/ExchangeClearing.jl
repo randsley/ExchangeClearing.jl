@@ -18,10 +18,12 @@ using SparseArrays
 export validate_compatibility, Pool
 export cycles, cycle_weight
 export optimal_clearing, Clearing, maximum_clearings
+export saidman_pool, SAIDMAN_2006
 
 include("pools/pool.jl")
 include("clearing/cycles.jl")
 include("clearing/optimal.jl")
 include("clearing/enumerate.jl")
+include("pools/saidman.jl")
 
 end # module ExchangeClearing

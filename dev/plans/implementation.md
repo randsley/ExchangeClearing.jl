@@ -103,7 +103,7 @@ enumeration over cycle packings for every cap; `maxcycle = 2` equals a maximum
 matching on the reciprocated pairs; `maxcycle = n` equals the uncapped assignment;
 the tie-breaking rule gives the same clearing across thread counts and repeated runs.
 
-## Phase 3 — Synthetic pools (release v0.3)
+## Phase 3 — Synthetic pools (release v0.3, done)
 
 `saidman_pool(n; seed, params = SAIDMAN_2006) -> Pool`: the generator of Saidman et
 al. (2006), as used throughout the kidney-exchange literature. Patients and donors

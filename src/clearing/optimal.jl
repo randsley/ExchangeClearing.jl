@@ -174,7 +174,7 @@ function _clear_capped(A, L, objective, optimizer, time_limit, allow_suboptimal,
     for v in 1:n
         isempty(bycycle[v]) || @constraint(model, sum(x[k] for k in bycycle[v]) <= 1)
     end
-    obj = sum(Float64(vals[k]) * x[k] for k in eachindex(cyc))
+    obj = @expression(model, sum(Float64(vals[k]) * x[k] for k in eachindex(cyc)))  # linear-time build
     @objective(model, Max, obj)
     optimize!(model)
     t = solve_time(model)

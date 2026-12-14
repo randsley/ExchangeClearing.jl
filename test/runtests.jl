@@ -11,6 +11,7 @@ include("helpers.jl")
 @testset "ExchangeClearing.jl" begin
 
 include("clearing.jl")
+include("saidman.jl")
 
 @testset "Code quality (Aqua.jl)" begin
     Aqua.test_all(ExchangeClearing)

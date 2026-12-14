@@ -64,7 +64,31 @@ the lexicographically smallest one; by induction each kept cycle is the next ent
 when every cycle is decided the kept set is itself an optimal clearing. The result does
 not depend on the solver.
 
+## Synthetic pools
+
+[`saidman_pool`](@ref) is the generator of Saidman et al. (2006), first simulation (one
+unrelated donor per patient). For each pair it draws the patient's and the donor's ABO
+types, the patient's PRA band (low < 10%, medium 10–80%, high > 80%) and sex, and
+whether the donor is the spouse. A crossmatch is positive with probability 0.05, 0.45 or
+0.90 by PRA band; for a female patient and her husband the probability of a negative
+crossmatch is 0.75 times that, since pregnancy can sensitise a woman to her husband's
+antigens. The pair joins the pool if ABO incompatible or crossmatch positive, and pairs
+are drawn until there are ``n``. An edge ``i → j`` needs ABO compatibility of donor
+``i`` with patient ``j`` and a negative crossmatch, drawn afresh with the random-donor
+probability of ``j``'s band.
+
+The frequencies in [`SAIDMAN_2006`](@ref) are those of the paper's Table 5 (OPTN/SRTR
+2003 Annual Report, 1993–2002) and the crossmatch probabilities those of its Methods.
+The paper does not tabulate the donors' ABO types; the patients' distribution is used.
+The test suite checks the result against the paper's own simulation output (for
+``n = 25``, over the paper's 500 pools): the patient–donor ABO and PRA–donor ABO
+compositions of the pools (Tables 6 and 8), the number of pairs drawn per pool
+(Methods: 48 on average) and the mean number of patients matched by two-way, two- and
+three-way and unrestricted exchanges (Table 6: 8.86, 11.27, 11.99) all agree within
+sampling error.
+
 ## References
+
 
 * A. E. Roth, T. Sönmez, M. U. Ünver (2004). Kidney exchange. *Q. J. Econ.* 119(2),
   457–488.
@@ -74,5 +98,8 @@ not depend on the solver.
 * D. J. Abraham, A. Blum, T. Sandholm (2007). Clearing algorithms for barter exchange
   markets: enabling nationwide kidney exchanges. *ACM EC*, 295–304.
 * M. Benedek et al. (2023). arXiv:2312.16653.
+* S. L. Saidman, A. E. Roth, T. Sönmez, M. U. Ünver, F. L. Delmonico (2006). Increasing
+  the opportunity of live kidney donation by matching for two- and three-way exchanges.
+  *Transplantation* 81(5), 773–782. doi:10.1097/01.tp.0000195775.77081.25.
 * Q. Huangfu, J. A. J. Hall (2018). Parallelizing the dual revised simplex method.
   *Math. Program. Comput.* 10(1), 119–142 (HiGHS).
