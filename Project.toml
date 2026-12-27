@@ -1,6 +1,6 @@
 name = "ExchangeClearing"
 uuid = "98167824-c036-4a36-8f7d-650ae2956a16"
-version = "0.1.0-DEV"
+version = "0.1.0"
 authors = ["Nigel Randsley <nigel.randsley@protonmail.com>"]
 
 [deps]

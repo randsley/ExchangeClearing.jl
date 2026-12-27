@@ -5,7 +5,7 @@ Optimal clearing of exchange pools (kidney exchange, barter and credit rings): s
 vertex-disjoint exchange cycles under a cycle-length cap, found by integer programming
 through JuMP (HiGHS by default), and seeded synthetic pool generators.
 
-Pre-release: the API will change.
+Early release (0.x): the API may change between minor versions.
 """
 module ExchangeClearing
 

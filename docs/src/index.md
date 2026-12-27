@@ -1,6 +1,6 @@
 # ExchangeClearing.jl
 
-*Pre-release: API will change.*
+*Early release (0.x): the API may change between minor versions.*
 
 ExchangeClearing.jl clears exchange pools. Vertex `i` is an incompatible
 patient–donor pair (or a trader); `compat[i, j] > 0` means the donor of `i` can give to

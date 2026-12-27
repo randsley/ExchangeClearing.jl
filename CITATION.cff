@@ -14,6 +14,8 @@ authors:
     email: nigel.randsley@protonmail.com
 repository-code: "https://github.com/randsley/ExchangeClearing.jl"
 license: MIT
+version: 0.1.0
+date-released: 2026-12-27
 keywords:
   - kidney exchange
   - cycle packing
